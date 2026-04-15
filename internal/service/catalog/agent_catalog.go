@@ -198,8 +198,12 @@ func defaultAgentProviderCommand(adapterType domain.AgentProviderAdapterType) (s
 	switch adapterType {
 	case domain.AgentProviderAdapterTypeClaudeCodeCLI:
 		return "claude", true
+	case domain.AgentProviderAdapterTypeClaudecodeInternal:
+		return "claudecode-internal", true
 	case domain.AgentProviderAdapterTypeCodexAppServer:
 		return "codex", true
+	case domain.AgentProviderAdapterTypeCodexInternal:
+		return "codex-internal", true
 	case domain.AgentProviderAdapterTypeGeminiCLI:
 		return "gemini", true
 	default:
@@ -210,9 +214,9 @@ func defaultAgentProviderCommand(adapterType domain.AgentProviderAdapterType) (s
 func normalizeAgentProviderCLIArgs(adapterType domain.AgentProviderAdapterType, cliArgs []string) []string {
 	args := append([]string(nil), cliArgs...)
 	switch adapterType {
-	case domain.AgentProviderAdapterTypeCodexAppServer:
+	case domain.AgentProviderAdapterTypeCodexAppServer, domain.AgentProviderAdapterTypeCodexInternal:
 		return normalizeCodexCLIArgs(args)
-	case domain.AgentProviderAdapterTypeClaudeCodeCLI:
+	case domain.AgentProviderAdapterTypeClaudeCodeCLI, domain.AgentProviderAdapterTypeClaudecodeInternal:
 		return stripClaudePermissionArgs(args)
 	case domain.AgentProviderAdapterTypeGeminiCLI:
 		return stripGeminiPermissionArgs(args)
