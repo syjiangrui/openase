@@ -162,7 +162,7 @@ func (m *projectConversationRuntimeManager) ensureLiveRuntime(
 	var interruptRuntime projectConversationInterruptRuntime
 	var turnStopRuntime projectConversationTurnStopRuntime
 	switch providerItem.AdapterType {
-	case catalogdomain.AgentProviderAdapterTypeCodexAppServer:
+	case catalogdomain.AgentProviderAdapterTypeCodexAppServer, catalogdomain.AgentProviderAdapterTypeCodexInternal:
 		if m.newCodexRuntime == nil {
 			return nil, false, fmt.Errorf("codex project conversation runtime unavailable")
 		}
@@ -173,7 +173,7 @@ func (m *projectConversationRuntimeManager) ensureLiveRuntime(
 		runtime = codexRuntime
 		interruptRuntime = codexRuntime
 		turnStopRuntime = codexRuntime
-	case catalogdomain.AgentProviderAdapterTypeClaudeCodeCLI:
+	case catalogdomain.AgentProviderAdapterTypeClaudeCodeCLI, catalogdomain.AgentProviderAdapterTypeClaudecodeInternal:
 		claudeRuntime := NewClaudeRuntime(claudecodeadapter.NewAdapter(manager))
 		claudeRuntime.ConfigureSecretResolver(m.secretResolver)
 		runtime = claudeRuntime

@@ -193,7 +193,8 @@ func (s *ProjectConversationService) InterruptTurn(
 
 	anchorThreadID := ""
 	anchorTurnID := ""
-	if live.provider.AdapterType != catalogdomain.AgentProviderAdapterTypeCodexAppServer {
+	if live.provider.AdapterType != catalogdomain.AgentProviderAdapterTypeCodexAppServer &&
+		live.provider.AdapterType != catalogdomain.AgentProviderAdapterTypeCodexInternal {
 		anchorThreadID = firstNonEmptyTrimmed(
 			anchor.ProviderThreadID,
 			stringPointerValue(conversation.ProviderThreadID),

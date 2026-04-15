@@ -87,9 +87,9 @@ func (p *runtimeWorkspaceProvisioner) materializeWorkspaceInstructionHub(
 
 func instructionHubFileName(adapterType string) (string, bool) {
 	switch entagentprovider.AdapterType(strings.TrimSpace(adapterType)) {
-	case entagentprovider.AdapterTypeClaudeCodeCli:
+	case entagentprovider.AdapterTypeClaudeCodeCli, entagentprovider.AdapterTypeClaudecodeInternal:
 		return "CLAUDE.md", true
-	case entagentprovider.AdapterTypeCodexAppServer:
+	case entagentprovider.AdapterTypeCodexAppServer, entagentprovider.AdapterTypeCodexInternal:
 		return "AGENTS.md", true
 	default:
 		return "", false
