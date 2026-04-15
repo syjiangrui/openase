@@ -199,7 +199,7 @@ func defaultAgentProviderCommand(adapterType domain.AgentProviderAdapterType) (s
 	case domain.AgentProviderAdapterTypeClaudeCodeCLI:
 		return "claude", true
 	case domain.AgentProviderAdapterTypeClaudecodeInternal:
-		return "claudecode-internal", true
+		return "claude-internal", true
 	case domain.AgentProviderAdapterTypeCodexAppServer:
 		return "codex", true
 	case domain.AgentProviderAdapterTypeCodexInternal:
