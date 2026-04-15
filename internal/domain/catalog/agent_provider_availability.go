@@ -61,19 +61,25 @@ func ResolveAgentProviderAvailability(
 		return AgentProviderAvailabilityStateUnavailable, checkedAt, availabilityReasonPointer(providerReasonUnsupportedAdapter)
 	}
 
-	if installed, ok := cliSnapshot["installed"].(bool); !ok || !installed {
-		return AgentProviderAvailabilityStateUnavailable, checkedAt, availabilityReasonPointer(providerReasonCLIMissing)
-	}
+	// Internal adapter types with an explicit cli_command bypass the L4 installed/auth
+	// checks because they use a different binary than what the machine monitor probes.
+	internalWithExplicitCommand := isInternalAdapterType(item.AdapterType) && strings.TrimSpace(item.CliCommand) != ""
 
-	authStatus := MachineAgentAuthStatus(strings.ToLower(strings.TrimSpace(stringValue(cliSnapshot["auth_status"]))))
-	authMode := MachineAgentAuthMode(strings.ToLower(strings.TrimSpace(stringValue(cliSnapshot["auth_mode"]))))
-	if !providerAuthReady(authStatus, authMode) {
-		return AgentProviderAvailabilityStateUnavailable, checkedAt, availabilityReasonPointer(providerReasonNotLoggedIn)
-	}
+	if !internalWithExplicitCommand {
+		if installed, ok := cliSnapshot["installed"].(bool); !ok || !installed {
+			return AgentProviderAvailabilityStateUnavailable, checkedAt, availabilityReasonPointer(providerReasonCLIMissing)
+		}
 
-	ready, ok := cliSnapshot["ready"].(bool)
-	if !ok || !ready {
-		return AgentProviderAvailabilityStateUnavailable, checkedAt, availabilityReasonPointer(providerReasonNotReady)
+		authStatus := MachineAgentAuthStatus(strings.ToLower(strings.TrimSpace(stringValue(cliSnapshot["auth_status"]))))
+		authMode := MachineAgentAuthMode(strings.ToLower(strings.TrimSpace(stringValue(cliSnapshot["auth_mode"]))))
+		if !providerAuthReady(authStatus, authMode) {
+			return AgentProviderAvailabilityStateUnavailable, checkedAt, availabilityReasonPointer(providerReasonNotLoggedIn)
+		}
+
+		ready, ok := cliSnapshot["ready"].(bool)
+		if !ok || !ready {
+			return AgentProviderAvailabilityStateUnavailable, checkedAt, availabilityReasonPointer(providerReasonNotReady)
+		}
 	}
 
 	if !providerLaunchConfigComplete(item) {
@@ -120,6 +126,15 @@ func providerCLISnapshot(
 		return nil, false
 	}
 	return providerNestedMap(l4Snapshot, entryName)
+}
+
+func isInternalAdapterType(adapterType AgentProviderAdapterType) bool {
+	switch adapterType {
+	case AgentProviderAdapterTypeClaudecodeInternal, AgentProviderAdapterTypeCodexInternal:
+		return true
+	default:
+		return false
+	}
 }
 
 func providerNestedMap(raw map[string]any, key string) (map[string]any, bool) {
