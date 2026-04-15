@@ -503,7 +503,7 @@ func parseRequiredUUID(fieldName string, raw string) (uuid.UUID, error) {
 func parseAgentProviderAdapterType(raw string) (AgentProviderAdapterType, error) {
 	adapterType := AgentProviderAdapterType(strings.TrimSpace(strings.ToLower(raw)))
 	if !adapterType.IsValid() {
-		return "", fmt.Errorf("adapter_type must be one of claude-code-cli, codex-app-server, gemini-cli, custom")
+		return "", fmt.Errorf("adapter_type must be one of claude-code-cli, codex-app-server, gemini-cli, claudecode-internal, codex-internal, custom")
 	}
 
 	return adapterType, nil
