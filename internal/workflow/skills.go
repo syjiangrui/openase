@@ -425,10 +425,14 @@ func resolveSkillTargetPath(workspaceRoot string, rawAdapterType string) (resolv
 
 	var skillsDir string
 	switch adapterType {
-	case "claude-code-cli", "claudecode-internal":
+	case "claude-code-cli":
 		skillsDir = filepath.Join(workspace.String(), ".claude", "skills")
-	case "codex-app-server", "codex-internal":
+	case "claudecode-internal":
+		skillsDir = filepath.Join(workspace.String(), ".claude-internal", "skills")
+	case "codex-app-server":
 		skillsDir = filepath.Join(workspace.String(), ".codex", "skills")
+	case "codex-internal":
+		skillsDir = filepath.Join(workspace.String(), ".codex-internal", "skills")
 	case "gemini-cli":
 		skillsDir = filepath.Join(workspace.String(), ".gemini", "skills")
 	default:
