@@ -18,7 +18,7 @@ func (AgentProvider) Fields() []ent.Field {
 		field.UUID("machine_id", uuidZero()),
 		field.String("name").NotEmpty(),
 		field.Enum("adapter_type").
-			Values("claude-code-cli", "codex-app-server", "gemini-cli", "custom"),
+			Values("claude-code-cli", "codex-app-server", "gemini-cli", "claudecode-internal", "codex-internal", "custom"),
 		field.Enum("permission_profile").
 			Values("standard", "unrestricted").
 			Default("unrestricted"),

@@ -105,7 +105,8 @@ func (r *CodexRuntime) ConfigureSecretResolver(resolver RuntimeEnvironmentResolv
 func (r *CodexRuntime) Supports(providerItem catalogdomain.AgentProvider) bool {
 	return r != nil &&
 		r.adapter != nil &&
-		providerItem.AdapterType == catalogdomain.AgentProviderAdapterTypeCodexAppServer
+		(providerItem.AdapterType == catalogdomain.AgentProviderAdapterTypeCodexAppServer ||
+			providerItem.AdapterType == catalogdomain.AgentProviderAdapterTypeCodexInternal)
 }
 
 func (r *CodexRuntime) StartTurn(ctx context.Context, input RuntimeTurnInput) (TurnStream, error) {

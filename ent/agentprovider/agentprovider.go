@@ -156,10 +156,12 @@ type AdapterType string
 
 // AdapterType values.
 const (
-	AdapterTypeClaudeCodeCli  AdapterType = "claude-code-cli"
-	AdapterTypeCodexAppServer AdapterType = "codex-app-server"
-	AdapterTypeGeminiCli      AdapterType = "gemini-cli"
-	AdapterTypeCustom         AdapterType = "custom"
+	AdapterTypeClaudeCodeCli      AdapterType = "claude-code-cli"
+	AdapterTypeCodexAppServer     AdapterType = "codex-app-server"
+	AdapterTypeGeminiCli          AdapterType = "gemini-cli"
+	AdapterTypeClaudecodeInternal AdapterType = "claudecode-internal"
+	AdapterTypeCodexInternal      AdapterType = "codex-internal"
+	AdapterTypeCustom             AdapterType = "custom"
 )
 
 func (at AdapterType) String() string {
@@ -169,7 +171,7 @@ func (at AdapterType) String() string {
 // AdapterTypeValidator is a validator for the "adapter_type" field enum values. It is called by the builders before save.
 func AdapterTypeValidator(at AdapterType) error {
 	switch at {
-	case AdapterTypeClaudeCodeCli, AdapterTypeCodexAppServer, AdapterTypeGeminiCli, AdapterTypeCustom:
+	case AdapterTypeClaudeCodeCli, AdapterTypeCodexAppServer, AdapterTypeGeminiCli, AdapterTypeClaudecodeInternal, AdapterTypeCodexInternal, AdapterTypeCustom:
 		return nil
 	default:
 		return fmt.Errorf("agentprovider: invalid enum value for adapter_type field: %q", at)

@@ -296,9 +296,11 @@ type agentAdapterRegistry struct {
 func newDefaultAgentAdapterRegistry() *agentAdapterRegistry {
 	return &agentAdapterRegistry{
 		adapters: map[entagentprovider.AdapterType]agentAdapter{
-			entagentprovider.AdapterTypeCodexAppServer: codexAgentAdapter{},
-			entagentprovider.AdapterTypeClaudeCodeCli:  claudeCodeAgentAdapter{},
-			entagentprovider.AdapterTypeGeminiCli:      geminiAgentAdapter{},
+			entagentprovider.AdapterTypeCodexAppServer:     codexAgentAdapter{},
+			entagentprovider.AdapterTypeClaudeCodeCli:      claudeCodeAgentAdapter{},
+			entagentprovider.AdapterTypeClaudecodeInternal: claudeCodeAgentAdapter{},
+			entagentprovider.AdapterTypeGeminiCli:          geminiAgentAdapter{},
+			entagentprovider.AdapterTypeCodexInternal:      codexAgentAdapter{},
 		},
 	}
 }
@@ -341,7 +343,7 @@ func (a unsupportedAgentAdapter) unsupportedError(operation string) error {
 
 func runtimeProviderName(adapterType entagentprovider.AdapterType) string {
 	switch adapterType {
-	case entagentprovider.AdapterTypeClaudeCodeCli:
+	case entagentprovider.AdapterTypeClaudeCodeCli, entagentprovider.AdapterTypeClaudecodeInternal:
 		return "claude"
 	case entagentprovider.AdapterTypeGeminiCli:
 		return "gemini"

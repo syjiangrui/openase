@@ -131,10 +131,12 @@ const (
 	DefaultAgentProviderCostPerInputToken  float64 = 0
 	DefaultAgentProviderCostPerOutputToken float64 = 0
 
-	AgentProviderAdapterTypeClaudeCodeCLI  AgentProviderAdapterType = "claude-code-cli"
-	AgentProviderAdapterTypeCodexAppServer AgentProviderAdapterType = "codex-app-server"
-	AgentProviderAdapterTypeGeminiCLI      AgentProviderAdapterType = "gemini-cli"
-	AgentProviderAdapterTypeCustom         AgentProviderAdapterType = "custom"
+	AgentProviderAdapterTypeClaudeCodeCLI      AgentProviderAdapterType = "claude-code-cli"
+	AgentProviderAdapterTypeCodexAppServer     AgentProviderAdapterType = "codex-app-server"
+	AgentProviderAdapterTypeGeminiCLI          AgentProviderAdapterType = "gemini-cli"
+	AgentProviderAdapterTypeClaudecodeInternal AgentProviderAdapterType = "claudecode-internal"
+	AgentProviderAdapterTypeCodexInternal      AgentProviderAdapterType = "codex-internal"
+	AgentProviderAdapterTypeCustom             AgentProviderAdapterType = "custom"
 )
 
 func (s AgentProviderAdapterType) String() string {
@@ -143,7 +145,7 @@ func (s AgentProviderAdapterType) String() string {
 
 func (s AgentProviderAdapterType) IsValid() bool {
 	switch s {
-	case AgentProviderAdapterTypeClaudeCodeCLI, AgentProviderAdapterTypeCodexAppServer, AgentProviderAdapterTypeGeminiCLI, AgentProviderAdapterTypeCustom:
+	case AgentProviderAdapterTypeClaudeCodeCLI, AgentProviderAdapterTypeCodexAppServer, AgentProviderAdapterTypeGeminiCLI, AgentProviderAdapterTypeClaudecodeInternal, AgentProviderAdapterTypeCodexInternal, AgentProviderAdapterTypeCustom:
 		return true
 	default:
 		return false

@@ -50,7 +50,8 @@ func (r *ClaudeRuntime) ConfigureSecretResolver(resolver RuntimeEnvironmentResol
 func (r *ClaudeRuntime) Supports(providerItem catalogdomain.AgentProvider) bool {
 	return r != nil &&
 		r.adapter != nil &&
-		providerItem.AdapterType == catalogdomain.AgentProviderAdapterTypeClaudeCodeCLI
+		(providerItem.AdapterType == catalogdomain.AgentProviderAdapterTypeClaudeCodeCLI ||
+			providerItem.AdapterType == catalogdomain.AgentProviderAdapterTypeClaudecodeInternal)
 }
 
 func (r *ClaudeRuntime) StartTurn(ctx context.Context, input RuntimeTurnInput) (TurnStream, error) {
