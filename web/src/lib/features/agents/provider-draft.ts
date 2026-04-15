@@ -34,6 +34,18 @@ export const providerAdapterOptions: Array<{ value: ProviderAdapterType; label: 
     },
   },
   {
+    value: 'claudecode-internal',
+    get label() {
+      return i18nStore.t('agents.providerAdapter.claudecodeInternal')
+    },
+  },
+  {
+    value: 'codex-internal',
+    get label() {
+      return i18nStore.t('agents.providerAdapter.codexInternal')
+    },
+  },
+  {
     value: 'custom',
     get label() {
       return i18nStore.t('agents.providerAdapter.custom')

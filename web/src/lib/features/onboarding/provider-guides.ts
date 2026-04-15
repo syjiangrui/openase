@@ -34,7 +34,7 @@ export const providerGuides: ProviderGuide[] = [
   {
     key: 'claude-code',
     title: guideText('claude-code', 'title'),
-    adapterTypes: ['claude-code-cli', 'claude_code'],
+    adapterTypes: ['claude-code-cli', 'claude_code', 'claudecode-internal'],
     docsUrl: guideText('claude-code', 'docsUrl'),
     docsLabel: guideText('claude-code', 'docsLabel'),
     recommendedModel: guideText('claude-code', 'recommendedModel'),
@@ -61,7 +61,7 @@ export const providerGuides: ProviderGuide[] = [
   {
     key: 'codex',
     title: guideText('codex', 'title'),
-    adapterTypes: ['codex-app-server', 'codex'],
+    adapterTypes: ['codex-app-server', 'codex', 'codex-internal'],
     docsUrl: guideText('codex', 'docsUrl'),
     docsLabel: guideText('codex', 'docsLabel'),
     recommendedModel: guideText('codex', 'recommendedModel'),

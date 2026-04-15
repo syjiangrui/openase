@@ -6,12 +6,16 @@ const adapterIcons: Record<string, string> = {
   'claude-code-cli': claudeCodeIcon,
   'codex-app-server': codexIcon,
   'gemini-cli': geminiIcon,
+  'claudecode-internal': claudeCodeIcon,
+  'codex-internal': codexIcon,
 }
 
 const adapterNames: Record<string, string> = {
   'claude-code-cli': 'Claude Code',
   'codex-app-server': 'Codex',
   'gemini-cli': 'Gemini',
+  'claudecode-internal': 'Claude Code (Internal)',
+  'codex-internal': 'Codex (Internal)',
 }
 
 export function adapterIconPath(adapterType: string): string {

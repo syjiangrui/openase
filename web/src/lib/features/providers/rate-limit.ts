@@ -19,7 +19,7 @@ export function summarizeProviderRateLimit(
 
   const updatedLabel = formatObservedAt(provider.cliRateLimitUpdatedAt)
 
-  if (provider.adapterType === 'claude-code-cli' && provider.cliRateLimit.claudeCode) {
+  if ((provider.adapterType === 'claude-code-cli' || provider.adapterType === 'claudecode-internal') && provider.cliRateLimit.claudeCode) {
     const snapshot = provider.cliRateLimit.claudeCode
     const headline = [snapshot.status || 'unknown', snapshot.rateLimitType || 'window unknown']
       .filter(Boolean)
@@ -64,7 +64,7 @@ export function summarizeProviderRateLimit(
     }
   }
 
-  if (provider.adapterType === 'codex-app-server' && provider.cliRateLimit.codex) {
+  if ((provider.adapterType === 'codex-app-server' || provider.adapterType === 'codex-internal') && provider.cliRateLimit.codex) {
     const snapshot = provider.cliRateLimit.codex
     const primary = snapshot.primary
     const headlineParts = []
