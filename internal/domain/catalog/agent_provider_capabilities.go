@@ -50,7 +50,9 @@ func ResolveAgentProviderEphemeralChatCapability(item AgentProvider) AgentProvid
 func adapterSupportsEphemeralChat(adapterType AgentProviderAdapterType) bool {
 	switch adapterType {
 	case AgentProviderAdapterTypeClaudeCodeCLI,
+		AgentProviderAdapterTypeClaudecodeInternal,
 		AgentProviderAdapterTypeCodexAppServer,
+		AgentProviderAdapterTypeCodexInternal,
 		AgentProviderAdapterTypeGeminiCLI:
 		return true
 	default:

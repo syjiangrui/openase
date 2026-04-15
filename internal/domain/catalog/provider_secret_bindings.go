@@ -291,9 +291,9 @@ func shouldTreatProviderAuthConfigKeyAsSecret(
 
 func requiredProviderSecretEnvVars(adapterType AgentProviderAdapterType) []string {
 	switch adapterType {
-	case AgentProviderAdapterTypeClaudeCodeCLI:
+	case AgentProviderAdapterTypeClaudeCodeCLI, AgentProviderAdapterTypeClaudecodeInternal:
 		return []string{"ANTHROPIC_API_KEY"}
-	case AgentProviderAdapterTypeCodexAppServer:
+	case AgentProviderAdapterTypeCodexAppServer, AgentProviderAdapterTypeCodexInternal:
 		return []string{"OPENAI_API_KEY"}
 	case AgentProviderAdapterTypeGeminiCLI:
 		return []string{"GEMINI_API_KEY", "GOOGLE_API_KEY"}

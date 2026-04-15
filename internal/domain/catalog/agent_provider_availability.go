@@ -110,9 +110,9 @@ func providerCLISnapshot(
 ) (map[string]any, bool) {
 	entryName := ""
 	switch adapterType {
-	case AgentProviderAdapterTypeClaudeCodeCLI:
+	case AgentProviderAdapterTypeClaudeCodeCLI, AgentProviderAdapterTypeClaudecodeInternal:
 		entryName = "claude_code"
-	case AgentProviderAdapterTypeCodexAppServer:
+	case AgentProviderAdapterTypeCodexAppServer, AgentProviderAdapterTypeCodexInternal:
 		entryName = "codex"
 	case AgentProviderAdapterTypeGeminiCLI:
 		entryName = "gemini"
