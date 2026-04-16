@@ -19,7 +19,7 @@ export function summarizeProviderRateLimit(
 
   const updatedLabel = formatObservedAt(provider.cliRateLimitUpdatedAt)
 
-  if ((provider.adapterType === 'claude-code-cli' || provider.adapterType === 'claudecode-internal') && provider.cliRateLimit.claudeCode) {
+  if ((provider.adapterType === 'claude-code-cli' || provider.adapterType === 'claudecode-internal' || provider.adapterType === 'codebuddy-cli') && provider.cliRateLimit.claudeCode) {
     const snapshot = provider.cliRateLimit.claudeCode
     const headline = [snapshot.status || 'unknown', snapshot.rateLimitType || 'window unknown']
       .filter(Boolean)

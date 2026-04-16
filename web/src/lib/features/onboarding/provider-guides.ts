@@ -112,6 +112,33 @@ export const providerGuides: ProviderGuide[] = [
     ],
     commonFixHints: guideList('gemini', 'commonFixHints'),
   },
+  {
+    key: 'codebuddy',
+    title: guideText('codebuddy', 'title'),
+    adapterTypes: ['codebuddy-cli', 'codebuddy'],
+    docsUrl: guideText('codebuddy', 'docsUrl'),
+    docsLabel: guideText('codebuddy', 'docsLabel'),
+    recommendedModel: guideText('codebuddy', 'recommendedModel'),
+    installCommands: [
+      {
+        label: guideText('codebuddy', 'install.global'),
+        command: 'npm i -g @anthropic/codebuddy',
+      },
+    ],
+    authCommands: [
+      {
+        label: guideText('codebuddy', 'auth.firstSignIn'),
+        command: 'codebuddy',
+      },
+    ],
+    verifyCommands: [
+      {
+        label: guideText('codebuddy', 'verify.cliAvailable'),
+        command: 'codebuddy --version',
+      },
+    ],
+    commonFixHints: guideList('codebuddy', 'commonFixHints'),
+  },
 ]
 
 export function matchesGuide(provider: AgentProvider, guide: ProviderGuide): boolean {

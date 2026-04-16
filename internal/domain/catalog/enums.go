@@ -136,6 +136,7 @@ const (
 	AgentProviderAdapterTypeGeminiCLI          AgentProviderAdapterType = "gemini-cli"
 	AgentProviderAdapterTypeClaudecodeInternal AgentProviderAdapterType = "claudecode-internal"
 	AgentProviderAdapterTypeCodexInternal      AgentProviderAdapterType = "codex-internal"
+	AgentProviderAdapterTypeCodebuddyCLI       AgentProviderAdapterType = "codebuddy-cli"
 	AgentProviderAdapterTypeCustom             AgentProviderAdapterType = "custom"
 )
 
@@ -145,7 +146,7 @@ func (s AgentProviderAdapterType) String() string {
 
 func (s AgentProviderAdapterType) IsValid() bool {
 	switch s {
-	case AgentProviderAdapterTypeClaudeCodeCLI, AgentProviderAdapterTypeCodexAppServer, AgentProviderAdapterTypeGeminiCLI, AgentProviderAdapterTypeClaudecodeInternal, AgentProviderAdapterTypeCodexInternal, AgentProviderAdapterTypeCustom:
+	case AgentProviderAdapterTypeClaudeCodeCLI, AgentProviderAdapterTypeCodexAppServer, AgentProviderAdapterTypeGeminiCLI, AgentProviderAdapterTypeClaudecodeInternal, AgentProviderAdapterTypeCodexInternal, AgentProviderAdapterTypeCodebuddyCLI, AgentProviderAdapterTypeCustom:
 		return true
 	default:
 		return false

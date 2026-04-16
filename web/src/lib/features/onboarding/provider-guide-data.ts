@@ -1,6 +1,6 @@
 import type { AgentProvider } from '$lib/api/contracts'
 
-export type GuideKey = 'claude-code' | 'codex' | 'gemini'
+export type GuideKey = 'claude-code' | 'codex' | 'gemini' | 'codebuddy'
 export type DetectionStatus = 'yes' | 'no' | 'pending'
 
 type GuideCopyEntry = {
@@ -106,6 +106,39 @@ const guideCopy: Record<string, GuideCopyEntry> = {
     fallback: [
       'On first launch, you can sign in with a Google account or switch to `GEMINI_API_KEY` / Vertex AI.',
       'If the command is missing, first confirm Node 18+ and the global npm bin directory are on PATH.',
+    ],
+  },
+  'codebuddy.title': {
+    translationKey: 'onboarding.providerGuide.codebuddy.title',
+    fallback: 'CodeBuddy',
+  },
+  'codebuddy.docsUrl': {
+    fallback: 'https://codebuddy.dev/docs',
+  },
+  'codebuddy.docsLabel': {
+    translationKey: 'onboarding.providerGuide.codebuddy.docsLabel',
+    fallback: 'CodeBuddy official docs',
+  },
+  'codebuddy.recommendedModel': {
+    fallback: '',
+  },
+  'codebuddy.install.global': {
+    translationKey: 'onboarding.providerGuide.codebuddy.install.global',
+    fallback: 'Global install',
+  },
+  'codebuddy.auth.firstSignIn': {
+    translationKey: 'onboarding.providerGuide.codebuddy.auth.firstSignIn',
+    fallback: 'First sign-in',
+  },
+  'codebuddy.verify.cliAvailable': {
+    translationKey: 'onboarding.providerGuide.codebuddy.verify.cliAvailable',
+    fallback: 'Verify CLI is available',
+  },
+  'codebuddy.commonFixHints': {
+    translationKey: 'onboarding.providerGuide.codebuddy.commonFixHints',
+    fallback: [
+      'If the command is missing, confirm that the CodeBuddy CLI is installed and on PATH.',
+      'CodeBuddy does not require an API key. If the CLI starts but fails, check network connectivity.',
     ],
   },
 }

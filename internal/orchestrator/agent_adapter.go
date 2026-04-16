@@ -301,6 +301,7 @@ func newDefaultAgentAdapterRegistry() *agentAdapterRegistry {
 			entagentprovider.AdapterTypeClaudecodeInternal: claudeCodeAgentAdapter{},
 			entagentprovider.AdapterTypeGeminiCli:          geminiAgentAdapter{},
 			entagentprovider.AdapterTypeCodexInternal:      codexAgentAdapter{},
+			entagentprovider.AdapterTypeCodebuddyCli:       claudeCodeAgentAdapter{},
 		},
 	}
 }
@@ -345,6 +346,8 @@ func runtimeProviderName(adapterType entagentprovider.AdapterType) string {
 	switch adapterType {
 	case entagentprovider.AdapterTypeClaudeCodeCli, entagentprovider.AdapterTypeClaudecodeInternal:
 		return "claude"
+	case entagentprovider.AdapterTypeCodebuddyCli:
+		return "codebuddy"
 	case entagentprovider.AdapterTypeGeminiCli:
 		return "gemini"
 	default:

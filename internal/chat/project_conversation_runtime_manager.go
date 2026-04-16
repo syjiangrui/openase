@@ -184,6 +184,12 @@ func (m *projectConversationRuntimeManager) ensureLiveRuntime(
 		geminiRuntime.ConfigureSecretResolver(m.secretResolver)
 		runtime = geminiRuntime
 		turnStopRuntime = geminiRuntime
+	case catalogdomain.AgentProviderAdapterTypeCodebuddyCLI:
+		codebuddyRuntime := NewCodeBuddyRuntime(manager)
+		codebuddyRuntime.ConfigureSecretResolver(m.secretResolver)
+		runtime = codebuddyRuntime
+		interruptRuntime = codebuddyRuntime
+		turnStopRuntime = codebuddyRuntime
 	default:
 		return nil, false, fmt.Errorf("%w: provider=%s", ErrProviderUnsupported, providerItem.AdapterType)
 	}

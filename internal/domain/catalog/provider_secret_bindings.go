@@ -297,6 +297,8 @@ func requiredProviderSecretEnvVars(adapterType AgentProviderAdapterType) []strin
 		return []string{"OPENAI_API_KEY"}
 	case AgentProviderAdapterTypeGeminiCLI:
 		return []string{"GEMINI_API_KEY", "GOOGLE_API_KEY"}
+	case AgentProviderAdapterTypeCodebuddyCLI:
+		return nil
 	default:
 		return nil
 	}

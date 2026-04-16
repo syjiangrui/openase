@@ -161,7 +161,7 @@ export type ProviderCLIRateLimit = {
   } | null
 }
 
-export type ProviderAdapterType = 'claude-code-cli' | 'codex-app-server' | 'gemini-cli' | 'claudecode-internal' | 'codex-internal' | 'custom'
+export type ProviderAdapterType = 'claude-code-cli' | 'codex-app-server' | 'gemini-cli' | 'claudecode-internal' | 'codex-internal' | 'codebuddy-cli' | 'custom'
 export type ProviderPermissionProfile = 'standard' | 'unrestricted'
 export type ProviderReasoningEffort = 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | 'max'
 export type ProviderCapabilityState = 'available' | 'unavailable' | 'unsupported'

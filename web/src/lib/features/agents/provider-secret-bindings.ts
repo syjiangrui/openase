@@ -7,6 +7,7 @@ const providerSecretBindingEnvVarHints: Record<ProviderAdapterType, string[]> = 
   'gemini-cli': ['GEMINI_API_KEY', 'GOOGLE_API_KEY'],
   'claudecode-internal': ['ANTHROPIC_API_KEY'],
   'codex-internal': ['OPENAI_API_KEY'],
+  'codebuddy-cli': [],
   custom: [],
 }
 

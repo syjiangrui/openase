@@ -187,7 +187,7 @@ var (
 	AgentProvidersColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeUUID},
 		{Name: "name", Type: field.TypeString},
-		{Name: "adapter_type", Type: field.TypeEnum, Enums: []string{"claude-code-cli", "codex-app-server", "gemini-cli", "claudecode-internal", "codex-internal", "custom"}},
+		{Name: "adapter_type", Type: field.TypeEnum, Enums: []string{"claude-code-cli", "codex-app-server", "gemini-cli", "claudecode-internal", "codex-internal", "codebuddy-cli", "custom"}},
 		{Name: "permission_profile", Type: field.TypeEnum, Enums: []string{"standard", "unrestricted"}, Default: "unrestricted"},
 		{Name: "cli_command", Type: field.TypeString},
 		{Name: "cli_args", Type: field.TypeOther, Nullable: true, SchemaType: map[string]string{"postgres": "text[]"}},

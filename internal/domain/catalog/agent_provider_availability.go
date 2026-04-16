@@ -122,6 +122,8 @@ func providerCLISnapshot(
 		entryName = "codex"
 	case AgentProviderAdapterTypeGeminiCLI:
 		entryName = "gemini"
+	case AgentProviderAdapterTypeCodebuddyCLI:
+		entryName = "claude_code"
 	default:
 		return nil, false
 	}
@@ -130,7 +132,7 @@ func providerCLISnapshot(
 
 func isInternalAdapterType(adapterType AgentProviderAdapterType) bool {
 	switch adapterType {
-	case AgentProviderAdapterTypeClaudecodeInternal, AgentProviderAdapterTypeCodexInternal:
+	case AgentProviderAdapterTypeClaudecodeInternal, AgentProviderAdapterTypeCodexInternal, AgentProviderAdapterTypeCodebuddyCLI:
 		return true
 	default:
 		return false

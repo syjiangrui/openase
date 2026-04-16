@@ -91,6 +91,8 @@ func instructionHubFileName(adapterType string) (string, bool) {
 		return "CLAUDE.md", true
 	case entagentprovider.AdapterTypeCodexAppServer, entagentprovider.AdapterTypeCodexInternal:
 		return "AGENTS.md", true
+	case entagentprovider.AdapterTypeCodebuddyCli:
+		return "CODEBUDDY.md", true
 	default:
 		return "", false
 	}

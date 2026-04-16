@@ -46,6 +46,12 @@ export const providerAdapterOptions: Array<{ value: ProviderAdapterType; label: 
     },
   },
   {
+    value: 'codebuddy-cli',
+    get label() {
+      return i18nStore.t('agents.providerAdapter.codebuddyCli')
+    },
+  },
+  {
     value: 'custom',
     get label() {
       return i18nStore.t('agents.providerAdapter.custom')

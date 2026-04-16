@@ -206,6 +206,8 @@ func defaultAgentProviderCommand(adapterType domain.AgentProviderAdapterType) (s
 		return "codex-internal", true
 	case domain.AgentProviderAdapterTypeGeminiCLI:
 		return "gemini", true
+	case domain.AgentProviderAdapterTypeCodebuddyCLI:
+		return "codebuddy", true
 	default:
 		return "", false
 	}
@@ -220,6 +222,8 @@ func normalizeAgentProviderCLIArgs(adapterType domain.AgentProviderAdapterType, 
 		return stripClaudePermissionArgs(args)
 	case domain.AgentProviderAdapterTypeGeminiCLI:
 		return stripGeminiPermissionArgs(args)
+	case domain.AgentProviderAdapterTypeCodebuddyCLI:
+		return stripCodeBuddyPermissionArgs(args)
 	default:
 		return args
 	}
@@ -291,6 +295,28 @@ func stripGeminiPermissionArgs(args []string) []string {
 			continue
 		default:
 			if strings.HasPrefix(arg, "--approval-mode=") {
+				continue
+			}
+			stripped = append(stripped, arg)
+		}
+	}
+
+	return stripped
+}
+
+func stripCodeBuddyPermissionArgs(args []string) []string {
+	stripped := make([]string, 0, len(args))
+	for index := 0; index < len(args); index++ {
+		switch arg := args[index]; arg {
+		case "-y", "--dangerously-skip-permissions":
+			continue
+		case "--permission-mode":
+			if index+1 < len(args) {
+				index++
+			}
+			continue
+		default:
+			if strings.HasPrefix(arg, "--permission-mode=") {
 				continue
 			}
 			stripped = append(stripped, arg)

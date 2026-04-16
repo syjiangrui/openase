@@ -418,9 +418,9 @@ func resolveSkillTargetPath(workspaceRoot string, rawAdapterType string) (resolv
 
 	adapterType := strings.ToLower(strings.TrimSpace(rawAdapterType))
 	switch adapterType {
-	case "claude-code-cli", "codex-app-server", "gemini-cli", "claudecode-internal", "codex-internal", "custom":
+	case "claude-code-cli", "codex-app-server", "gemini-cli", "claudecode-internal", "codex-internal", "codebuddy-cli", "custom":
 	default:
-		return resolvedSkillTarget{}, fmt.Errorf("%w: adapter_type must be one of claude-code-cli, codex-app-server, gemini-cli, claudecode-internal, codex-internal, custom", ErrSkillInvalid)
+		return resolvedSkillTarget{}, fmt.Errorf("%w: adapter_type must be one of claude-code-cli, codex-app-server, gemini-cli, claudecode-internal, codex-internal, codebuddy-cli, custom", ErrSkillInvalid)
 	}
 
 	var skillsDir string
@@ -435,6 +435,8 @@ func resolveSkillTargetPath(workspaceRoot string, rawAdapterType string) (resolv
 		skillsDir = filepath.Join(workspace.String(), ".codex-internal", "skills")
 	case "gemini-cli":
 		skillsDir = filepath.Join(workspace.String(), ".gemini", "skills")
+	case "codebuddy-cli":
+		skillsDir = filepath.Join(workspace.String(), ".codebuddy", "skills")
 	default:
 		skillsDir = filepath.Join(workspace.String(), ".agent", "skills")
 	}

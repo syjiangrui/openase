@@ -604,7 +604,7 @@ func (s *Service) providerResumeContract(providerItem catalogdomain.AgentProvide
 	}
 
 	switch providerItem.AdapterType {
-	case catalogdomain.AgentProviderAdapterTypeClaudeCodeCLI, catalogdomain.AgentProviderAdapterTypeClaudecodeInternal:
+	case catalogdomain.AgentProviderAdapterTypeClaudeCodeCLI, catalogdomain.AgentProviderAdapterTypeClaudecodeInternal, catalogdomain.AgentProviderAdapterTypeCodebuddyCLI:
 		return true, "host_local"
 	default:
 		return false, "process_local"

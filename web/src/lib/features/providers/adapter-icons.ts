@@ -1,6 +1,7 @@
 import claudeCodeIcon from '$lib/assets/claudecode.svg'
 import codexIcon from '$lib/assets/codex.svg'
 import geminiIcon from '$lib/assets/gemini.svg'
+import codebuddyIcon from '$lib/assets/codebuddy.svg'
 
 const adapterIcons: Record<string, string> = {
   'claude-code-cli': claudeCodeIcon,
@@ -8,6 +9,7 @@ const adapterIcons: Record<string, string> = {
   'gemini-cli': geminiIcon,
   'claudecode-internal': claudeCodeIcon,
   'codex-internal': codexIcon,
+  'codebuddy-cli': codebuddyIcon,
 }
 
 const adapterNames: Record<string, string> = {
@@ -16,6 +18,7 @@ const adapterNames: Record<string, string> = {
   'gemini-cli': 'Gemini',
   'claudecode-internal': 'Claude Code (Internal)',
   'codex-internal': 'Codex (Internal)',
+  'codebuddy-cli': 'CodeBuddy',
 }
 
 export function adapterIconPath(adapterType: string): string {

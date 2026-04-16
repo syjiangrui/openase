@@ -53,7 +53,8 @@ func adapterSupportsEphemeralChat(adapterType AgentProviderAdapterType) bool {
 		AgentProviderAdapterTypeClaudecodeInternal,
 		AgentProviderAdapterTypeCodexAppServer,
 		AgentProviderAdapterTypeCodexInternal,
-		AgentProviderAdapterTypeGeminiCLI:
+		AgentProviderAdapterTypeGeminiCLI,
+		AgentProviderAdapterTypeCodebuddyCLI:
 		return true
 	default:
 		return false

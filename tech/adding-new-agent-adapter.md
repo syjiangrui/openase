@@ -1,9 +1,9 @@
 # Adding a New Agent Adapter Type
 
 This guide describes how to add a new agent adapter type to OpenASE, based on the
-experience of adding `claudecode-internal` and `codex-internal`. A new adapter type
-typically reuses one of the existing adapter implementations (Claude, Codex, Gemini)
-but with a different CLI binary, authentication scheme, or deployment target.
+experience of adding `claudecode-internal`, `codex-internal`, and `codebuddy-cli`.
+A new adapter type may reuse one of the existing adapter implementations
+(Claude, Codex, Gemini) or introduce a completely new runtime (as `codebuddy-cli` did).
 
 ## Architecture Overview
 
@@ -154,10 +154,10 @@ case entagentprovider.AdapterTypeMyAgent:
     return "MY_AGENT.md", true
 ```
 
-#### 3.3 Chat Runtime Supports — `internal/chat/runtime_claude.go` or `runtime_codex.go`
+#### 3.3 Chat Runtime — `internal/chat/runtime_*.go`
 
-Add the adapter type to the `Supports()` method of the appropriate runtime.
-If building an entirely new runtime, create a new `runtime_myagent.go` file.
+**Option A: Reuse an existing runtime.** Add the adapter type to the `Supports()`
+method of the appropriate runtime (ClaudeRuntime, CodexRuntime, GeminiRuntime):
 
 ```go
 func (r *ClaudeRuntime) Supports(providerItem catalogdomain.AgentProvider) bool {
@@ -166,6 +166,18 @@ func (r *ClaudeRuntime) Supports(providerItem catalogdomain.AgentProvider) bool 
          providerItem.AdapterType == catalogdomain.AgentProviderAdapterTypeMyAgent)
 }
 ```
+
+**Option B: Create a new runtime.** If the adapter has a unique CLI protocol or
+argument set, create a new `runtime_myagent.go` file implementing the `Runtime`
+interface (and optionally `projectConversationInterruptRuntime` and
+`projectConversationTurnStopRuntime`). See `runtime_codebuddy.go` for a complete
+example of a standalone runtime that:
+
+- Manages per-session CLI processes with stdin/stdout pipes
+- Builds adapter-specific CLI args (`-p`, `--output-format stream-json`, `--resume`, etc.)
+- Parses stream-json NDJSON from stdout and translates to `StreamEvent` types
+- Supports interrupt response and turn stop
+- Supports session anchoring for resume
 
 #### 3.4 Runtime Manager — `internal/chat/project_conversation_runtime_manager.go`
 
@@ -204,6 +216,8 @@ case "codex-app-server":
     skillsDir = filepath.Join(workspace.String(), ".codex", "skills")
 case "codex-internal":
     skillsDir = filepath.Join(workspace.String(), ".codex-internal", "skills")
+case "codebuddy-cli":
+    skillsDir = filepath.Join(workspace.String(), ".codebuddy", "skills")
 case "my-agent":
     skillsDir = filepath.Join(workspace.String(), ".my-agent", "skills")
 ```
@@ -274,7 +288,24 @@ adapter type to the relevant rate limit summarization branches.
 Either add `'my-agent'` to an existing guide's `adapterTypes` array,
 or create a new guide entry with install/auth/verify steps.
 
-#### 5.7 i18n Translations — `web/src/lib/i18n/locales/en.json` and `zh.json`
+#### 5.7 Onboarding Guide Data — `web/src/lib/features/onboarding/provider-guide-data.ts`
+
+If creating a new guide, you must also:
+
+1. Add the guide key to the `GuideKey` union type.
+2. Add all `guideCopy` entries (title, docsUrl, docsLabel, recommendedModel,
+   install, auth, verify, commonFixHints) with fallback strings:
+
+```ts
+export type GuideKey = '...' | 'my-agent'
+
+// In guideCopy:
+'my-agent.title': { fallback: 'My Agent' },
+'my-agent.docsUrl': { fallback: 'https://...' },
+// ...
+```
+
+#### 5.8 i18n Translations — `web/src/lib/i18n/locales/en.json` and `zh.json`
 
 Add display labels:
 
@@ -348,7 +379,7 @@ After making all changes:
 | 8 | `internal/domain/catalog/provider_secret_bindings.go` | Secret env var mapping |
 | 9 | `internal/orchestrator/agent_adapter.go` | Adapter registry & provider name |
 | 10 | `internal/orchestrator/runtime_instruction_hub.go` | Instruction file mapping |
-| 11 | `internal/chat/runtime_claude.go` / `runtime_codex.go` | Runtime Supports() |
+| 11 | `internal/chat/runtime_*.go` | Runtime Supports() or new runtime file |
 | 12 | `internal/chat/project_conversation_runtime_manager.go` | Runtime instance routing |
 | 13 | `internal/chat/service.go` | Session resume contract |
 | 14 | `internal/chat/project_conversation_lifecycle.go` | Interrupt anchor handling |
@@ -359,6 +390,7 @@ After making all changes:
 | 19 | `web/src/lib/features/agents/provider-secret-bindings.ts` | Secret hints |
 | 20 | `web/src/lib/features/providers/adapter-icons.ts` | Icons & display names |
 | 21 | `web/src/lib/features/providers/rate-limit.ts` | Rate limit display |
-| 22 | `web/src/lib/features/onboarding/provider-guides.ts` | Onboarding guides |
-| 23 | `web/src/lib/i18n/locales/en.json` | English translations |
-| 24 | `web/src/lib/i18n/locales/zh.json` | Chinese translations |
+| 22 | `web/src/lib/features/onboarding/provider-guides.ts` | Onboarding guide entry |
+| 23 | `web/src/lib/features/onboarding/provider-guide-data.ts` | Guide key union & fallback copy |
+| 24 | `web/src/lib/i18n/locales/en.json` | English translations |
+| 25 | `web/src/lib/i18n/locales/zh.json` | Chinese translations |
